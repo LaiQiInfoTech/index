@@ -211,6 +211,19 @@ body {
   body.is-preload #bg {
     opacity: 0; }
 
+@media (prefers-reduced-motion: reduce) {
+  #bg, #bg div {
+    -moz-transition: none;
+    -webkit-transition: none;
+    -ms-transition: none;
+    transition: none; }
+  #bg div.visible {
+    -moz-animation: none;
+    -webkit-animation: none;
+    -ms-animation: none;
+    animation: none;
+    width: 100%; } }
+
 @-moz-keyframes bg {
   0% {
     -moz-transform: translateX(0);

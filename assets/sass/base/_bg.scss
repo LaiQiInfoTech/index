@@ -56,6 +56,17 @@
 		}
 	}
 
+	@media (prefers-reduced-motion: reduce) {
+		#bg, #bg div {
+			@include vendor('transition', 'none');
+		}
+
+		#bg div.visible {
+			@include vendor('animation', 'none');
+			width: 100%;
+		}
+	}
+
 	@include keyframes(bg) {
 		0% {
 			@include vendor('transform', 'translateX(0)');
