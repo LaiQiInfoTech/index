@@ -78,7 +78,9 @@
 					||	!canUse('transition'))
 						return;
 
-				window.setInterval(function() {
+				var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)'), slideTimer;
+
+				function advanceSlide() {
 
 					lastPos = pos;
 					pos++;
@@ -97,7 +99,16 @@
 							$bgs[lastPos].classList.remove('visible');
 						}, settings.delay / 2);
 
-				}, settings.delay);
+				}
+
+				function syncReducedMotion() {
+					window.clearInterval(slideTimer);
+					if (!reducedMotion.matches)
+						slideTimer = window.setInterval(advanceSlide, settings.delay);
+				}
+
+				reducedMotion.addEventListener('change', syncReducedMotion);
+				syncReducedMotion();
 
 		})();
 
